@@ -13,7 +13,10 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],  # React Vite frontend
+    allow_origins=[
+        "http://localhost:5173",  # Para tus pruebas locales
+        "https://web-front-core-andino-react-main.vercel.app"  # Tu link real de Vercel (sin la / final)
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
