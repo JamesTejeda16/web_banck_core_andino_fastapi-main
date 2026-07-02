@@ -52,7 +52,7 @@ def login(data: HBLoginIn, db: Session = Depends(get_db)):
     u = rephb.get_usuario(db, data.username)
     if not u:
         raise HTTPException(status_code=401, detail="Usuario no encontrado")
-    if (u.activo or "S") != "S" or (u.bloqueado or "N") == "S":
+    if str(u.activo) != "1" or str(u.bloqueado) == "1":
         raise HTTPException(status_code=403, detail="Usuario inactivo o bloqueado")
     try:
         ok = bcrypt.checkpw(data.password.encode()[:72], u.password_hash.encode())
